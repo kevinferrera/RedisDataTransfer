@@ -1,0 +1,21 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "TRANSFER_SCHEDULE": "0 */5 * * * *",
+    "TRANSFER_MATCH": "*reset*",
+    "TRANSFER_EXECUTE": "true",
+    "TRANSFER_REPLACE_EXISTING": "false",
+    "SOURCE_REDIS_HOST": "***.redis.cache.windows.net",
+    "SOURCE_REDIS_PORT": "6380",
+    "SOURCE_REDIS_DATABASE": "2",
+    "SOURCE_REDIS_USERNAME": "",
+    "SOURCE_REDIS_PASSWORD": "***",
+    "TARGET_REDIS_HOST": "***.redis.cache.windows.net",
+    "TARGET_REDIS_PORT": "6380",
+    "TARGET_REDIS_DATABASE": "0",
+    "TARGET_REDIS_USERNAME": "",
+    "TARGET_REDIS_PASSWORD": "***"
+  }
+}

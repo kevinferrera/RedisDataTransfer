@@ -47,10 +47,7 @@ public class RedisDataTransferFunction
                 continue;
             }
 
-            foreach (var key in server.Keys(
-                         database: sourceDatabaseNumber,
-                         pattern: match,
-                         pageSize: 500))
+            foreach (var key in server.Keys(database: sourceDatabaseNumber, pattern: match, pageSize: 500))
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 summary.Matched++;
@@ -82,14 +79,14 @@ public class RedisDataTransferFunction
                         var ttlMilliseconds = ttl.HasValue
                             ? Math.Max(1L, (long)Math.Ceiling(ttl.Value.TotalMilliseconds))
                             : 0L;
-
-                        await targetDatabase.ExecuteAsync(
-                            "RESTORE", key, ttlMilliseconds, dump, "REPLACE");
+                        await targetDatabase.ExecuteAsync("RESTORE", key, ttlMilliseconds, dump, "REPLACE").ConfigureAwait(false);
                     }
                     else
                     {
-                        await targetDatabase.KeyRestoreAsync(key, dump, ttl);
+                        await targetDatabase.KeyRestoreAsync(key, dump, ttl).ConfigureAwait(false);
                     }
+
+                    summary.Copied++;
                 }
                 catch (RedisServerException exception) when (
                     !replace && exception.Message.Contains("BUSYKEY", StringComparison.OrdinalIgnoreCase))
